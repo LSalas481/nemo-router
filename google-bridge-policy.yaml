@@ -1,0 +1,24 @@
+preset:
+  name: google-bridge
+  description: "Google API bridge — allows sandbox to reach the host-side HTTPS relay on port 4143"
+
+network_policies:
+  google-bridge:
+    name: google-bridge
+    endpoints:
+      - host: host.openshell.internal
+        port: 4143
+        protocol: rest
+        enforcement: enforce
+        allowed_ips:
+          - 10.0.0.0/8
+          - 172.16.0.0/12
+          - 192.168.0.0/16
+        rules:
+          - allow: { method: GET, path: "/**" }
+          - allow: { method: POST, path: "/**" }
+          - allow: { method: PUT, path: "/**" }
+          - allow: { method: PATCH, path: "/**" }
+          - allow: { method: DELETE, path: "/**" }
+    binaries:
+      - { path: "/**" }

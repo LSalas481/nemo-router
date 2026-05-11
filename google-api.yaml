@@ -1,0 +1,14 @@
+preset:
+  name: google-api
+  description: "Google APIs — OAuth, Calendar, Gmail, Drive, and core API gateway"
+
+network_policies:
+  google-api:
+    name: google-api
+    endpoints:
+      - { host: "accounts.google.com",      port: 443, access: full }
+      - { host: "oauth2.googleapis.com",     port: 443, access: full }
+      - { host: "*.googleapis.com",          port: 443, access: full }
+      - { host: "www.googleapis.com",        port: 443, access: full }
+    binaries:
+      - { path: "/**" }

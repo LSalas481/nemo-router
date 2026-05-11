@@ -1,0 +1,143 @@
+preset:
+  name: web-browsing
+  description: "Curated allowlist of common web domains for web_fetch / browser tools"
+
+network_policies:
+  web-browsing:
+    name: web-browsing
+    endpoints:
+      # Reference / Q&A
+      - { host: "*.wikipedia.org",       port: 443, access: full }
+      - { host: "*.wikimedia.org",       port: 443, access: full }
+      - { host: "*.stackoverflow.com",   port: 443, access: full }
+      - { host: "*.stackexchange.com",   port: 443, access: full }
+      - { host: "*.reddit.com",          port: 443, access: full }
+
+      # Documentation hubs
+      - { host: "*.readthedocs.io",      port: 443, access: full }
+      - { host: "*.readthedocs.org",     port: 443, access: full }
+      - { host: "developer.mozilla.org", port: 443, access: full }
+      - { host: "*.mozilla.org",         port: 443, access: full }
+      - { host: "docs.python.org",       port: 443, access: full }
+      - { host: "*.python.org",          port: 443, access: full }
+      - { host: "*.rust-lang.org",       port: 443, access: full }
+      - { host: "*.golang.org",          port: 443, access: full }
+      - { host: "go.dev",                port: 443, access: full }
+      - { host: "*.go.dev",              port: 443, access: full }
+      - { host: "kubernetes.io",         port: 443, access: full }
+      - { host: "*.kubernetes.io",       port: 443, access: full }
+      - { host: "docs.docker.com",       port: 443, access: full }
+      - { host: "*.docker.com",          port: 443, access: full }
+
+      # News / general
+      - { host: "*.bbc.com",             port: 443, access: full }
+      - { host: "*.bbc.co.uk",           port: 443, access: full }
+      - { host: "*.reuters.com",         port: 443, access: full }
+      - { host: "*.apnews.com",          port: 443, access: full }
+      - { host: "*.nytimes.com",         port: 443, access: full }
+      - { host: "*.theguardian.com",     port: 443, access: full }
+      - { host: "*.arstechnica.com",     port: 443, access: full }
+      - { host: "*.theverge.com",        port: 443, access: full }
+      - { host: "*.techcrunch.com",      port: 443, access: full }
+      - { host: "*.hackernews.com",      port: 443, access: full }
+      - { host: "news.ycombinator.com",  port: 443, access: full }
+
+      # Code/tooling (note: pypi/npm/github already covered by their own presets if applied)
+      - { host: "*.crates.io",           port: 443, access: full }
+      - { host: "*.rubygems.org",        port: 443, access: full }
+      - { host: "*.gitlab.com",          port: 443, access: full }
+      - { host: "*.bitbucket.org",       port: 443, access: full }
+
+      # Cloud provider docs
+      - { host: "docs.aws.amazon.com",   port: 443, access: full }
+      - { host: "*.azure.com",           port: 443, access: full }
+      - { host: "*.microsoft.com",       port: 443, access: full }
+      - { host: "*.googleapis.com",      port: 443, access: full }
+      - { host: "*.googleusercontent.com", port: 443, access: full }
+      - { host: "*.google.com",          port: 443, access: full }
+
+      # Search/AI services
+      - { host: "*.duckduckgo.com",      port: 443, access: full }
+      - { host: "*.bing.com",            port: 443, access: full }
+
+      # Cars — listings / marketplaces
+      - { host: "*.cars.com",            port: 443, access: full }
+      - { host: "*.autotrader.com",      port: 443, access: full }
+      - { host: "*.cargurus.com",        port: 443, access: full }
+      - { host: "*.truecar.com",         port: 443, access: full }
+      - { host: "*.carmax.com",          port: 443, access: full }
+      - { host: "*.carvana.com",         port: 443, access: full }
+      - { host: "*.vroom.com",           port: 443, access: full }
+      - { host: "*.edmunds.com",         port: 443, access: full }
+      - { host: "*.kbb.com",             port: 443, access: full }
+      - { host: "*.carfax.com",          port: 443, access: full }
+      - { host: "*.bringatrailer.com",   port: 443, access: full }
+      - { host: "*.copart.com",          port: 443, access: full }
+      - { host: "*.iaai.com",            port: 443, access: full }
+      - { host: "*.ebaymotors.com",      port: 443, access: full }
+      - { host: "*.ebay.com",            port: 443, access: full }
+      - { host: "*.craigslist.org",      port: 443, access: full }
+      - { host: "*.offerup.com",         port: 443, access: full }
+      - { host: "*.facebook.com",        port: 443, access: full }
+      - { host: "*.fbsbx.com",           port: 443, access: full }
+
+      # Cars — reviews / data
+      - { host: "*.caranddriver.com",    port: 443, access: full }
+      - { host: "*.motortrend.com",      port: 443, access: full }
+      - { host: "*.consumerreports.org", port: 443, access: full }
+      - { host: "*.iihs.org",            port: 443, access: full }
+      - { host: "*.nhtsa.gov",           port: 443, access: full }
+      - { host: "*.fueleconomy.gov",     port: 443, access: full }
+      - { host: "*.jdpower.com",         port: 443, access: full }
+
+      # Cars — manufacturers
+      - { host: "*.toyota.com",          port: 443, access: full }
+      - { host: "*.honda.com",           port: 443, access: full }
+      - { host: "*.ford.com",            port: 443, access: full }
+      - { host: "*.chevrolet.com",       port: 443, access: full }
+      - { host: "*.gm.com",              port: 443, access: full }
+      - { host: "*.tesla.com",           port: 443, access: full }
+      - { host: "*.bmw.com",             port: 443, access: full }
+      - { host: "*.bmwusa.com",          port: 443, access: full }
+      - { host: "*.mercedes-benz.com",   port: 443, access: full }
+      - { host: "*.mbusa.com",           port: 443, access: full }
+      - { host: "*.audi.com",            port: 443, access: full }
+      - { host: "*.audiusa.com",         port: 443, access: full }
+      - { host: "*.porsche.com",         port: 443, access: full }
+      - { host: "*.subaru.com",          port: 443, access: full }
+      - { host: "*.nissan.com",          port: 443, access: full }
+      - { host: "*.nissanusa.com",       port: 443, access: full }
+      - { host: "*.hyundai.com",         port: 443, access: full }
+      - { host: "*.hyundaiusa.com",      port: 443, access: full }
+      - { host: "*.kia.com",             port: 443, access: full }
+      - { host: "*.mazda.com",           port: 443, access: full }
+      - { host: "*.mazdausa.com",        port: 443, access: full }
+      - { host: "*.jeep.com",            port: 443, access: full }
+      - { host: "*.lexus.com",           port: 443, access: full }
+      - { host: "*.acura.com",           port: 443, access: full }
+      - { host: "*.infinitiusa.com",     port: 443, access: full }
+      - { host: "*.volkswagen.com",      port: 443, access: full }
+      - { host: "*.vw.com",              port: 443, access: full }
+      - { host: "*.volvocars.com",       port: 443, access: full }
+      - { host: "*.rivian.com",          port: 443, access: full }
+      - { host: "*.lucidmotors.com",     port: 443, access: full }
+      - { host: "*.polestar.com",        port: 443, access: full }
+      - { host: "*.dodge.com",           port: 443, access: full }
+      - { host: "*.chrysler.com",        port: 443, access: full }
+      - { host: "*.ram.com",             port: 443, access: full }
+      - { host: "*.gmc.com",             port: 443, access: full }
+      - { host: "*.cadillac.com",        port: 443, access: full }
+      - { host: "*.buick.com",           port: 443, access: full }
+      - { host: "*.lincoln.com",         port: 443, access: full }
+      - { host: "*.mini.com",            port: 443, access: full }
+      - { host: "*.miniusa.com",         port: 443, access: full }
+
+      # CDN backbones (huge fraction of web content rides through these)
+      - { host: "*.cloudflare.com",      port: 443, access: full }
+      - { host: "*.cloudfront.net",      port: 443, access: full }
+      - { host: "*.fastly.net",          port: 443, access: full }
+      - { host: "*.akamaized.net",       port: 443, access: full }
+      - { host: "*.jsdelivr.net",        port: 443, access: full }
+      - { host: "*.unpkg.com",           port: 443, access: full }
+    binaries:
+      - { path: "/**" }

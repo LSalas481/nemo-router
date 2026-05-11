@@ -1,0 +1,15 @@
+[project]
+name = "proxy"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136.1",
+    "google-api-python-client>=2.196.0",
+    "google-auth>=2.52.0",
+    "httpx>=0.28.1",
+    "litellm>=1.83.14",
+    "routellm>=0.2.0",
+    "uvicorn>=0.46.0",
+    "websockets>=16.0",
+]

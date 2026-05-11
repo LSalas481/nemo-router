@@ -1,0 +1,45 @@
+model_list:
+  - model_name: auto
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_config:
+        tiers:
+          SIMPLE: openrouter/google/gemma-4-26b-a4b-it
+          MEDIUM: openrouter/deepseek/deepseek-v4-pro
+          COMPLEX: openrouter/minimax/minimax-m2.7
+          REASONING: openrouter/google/gemini-3.1-pro-preview
+        heartbeat_model: openrouter/google/gemma-4-26b-a4b-it
+        routellm_checkpoint: routellm/bert_gpt4_augmented
+        routellm_thresholds:
+          simple_medium: 0.35
+          medium_complex: 0.60
+          complex_reasoning: 0.85
+        tier_boundaries:
+          simple_medium: 0.55
+          medium_complex: 0.75
+          complex_reasoning: 0.92
+      complexity_router_default_model: openrouter/google/gemma-4-26b-a4b-it
+
+  # Tier deployments.
+  - model_name: openrouter/google/gemma-4-26b-a4b-it
+    litellm_params:
+      model: openrouter/google/gemma-4-26b-a4b-it
+
+  - model_name: openrouter/deepseek/deepseek-v4-pro
+    litellm_params:
+      model: openrouter/deepseek/deepseek-v4-pro
+
+  - model_name: openrouter/minimax/minimax-m2.7
+    litellm_params:
+      model: openrouter/minimax/minimax-m2.7
+
+  - model_name: openrouter/google/gemini-3.1-pro-preview
+    litellm_params:
+      model: openrouter/google/gemini-3.1-pro-preview
+
+litellm_settings:
+  success_callback: []
+  failure_callback: []
+
+general_settings:
+  master_key: "LITELLM_INTERNAL_KEY_PLACEHOLDER"  # set via env var at startup — see systemd service

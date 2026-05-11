@@ -188,6 +188,29 @@ async def chat(request: Request, _=Depends(verify)):
     tool_names = [t.get("function",{}).get("name") for t in body.get("tools",[]) if isinstance(t, dict)]
     print(f"[proxy] mode={get_routing_mode()} msgs={len(messages)} tools={tool_names or None} last_user={last_user[:120]!r}", flush=True)
 
+    ALLOWED_KWARGS = {
+        "frequency_penalty",
+        "logit_bias",
+        "logprobs",
+        "top_logprobs",
+        "max_tokens",
+        "max_completion_tokens",
+        "n",
+        "presence_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "temperature",
+        "top_p",
+        "tools",
+        "tool_choice",
+        "parallel_tool_calls",
+        "user",
+        "thinking"
+    }
+
+    safe_kwargs = {k: v for k, v in body.items() if k in ALLOWED_KWARGS}
+
     if get_routing_mode() == "auto":
         if "HEARTBEAT.md" in last_user or "HEARTBEAT_OK" in last_user:
             import time as _time, json as _json
@@ -205,7 +228,7 @@ async def chat(request: Request, _=Depends(verify)):
             )
             target_model = tiers_map.get(tier, default_tier_model)
 
-        kwargs = dict(body)
+        kwargs = dict(safe_kwargs)
         if target_model.startswith("ollama"):
             kwargs.setdefault("api_base", OLLAMA_BASE)
 
@@ -219,7 +242,7 @@ async def chat(request: Request, _=Depends(verify)):
         catalog = load_models()
         config = catalog.get(model, {})
 
-        kwargs = dict(body)
+        kwargs = dict(safe_kwargs)
 
         if "max_output_tokens" in config:
             kwargs["max_tokens"] = min(
